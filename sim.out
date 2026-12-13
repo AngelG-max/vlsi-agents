@@ -1,0 +1,80 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000176fd015720 .scope module, "adder_tb" "adder_tb" 2 1;
+ .timescale 0 0;
+v00000176fd013fb0_0 .var "a", 3 0;
+v00000176fd014050_0 .var "b", 3 0;
+v00000176fd0140f0_0 .net "cout", 0 0, L_00000176fd05c310;  1 drivers
+v00000176fd014190_0 .net "sum", 3 0, L_00000176fd05c450;  1 drivers
+S_00000176fd0158b0 .scope module, "dut" "adder" 2 5, 3 1 0, S_00000176fd015720;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "a";
+    .port_info 1 /INPUT 4 "b";
+    .port_info 2 /OUTPUT 4 "sum";
+    .port_info 3 /OUTPUT 1 "cout";
+L_00000176fd05c880 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v00000176fcfc6ca0_0 .net *"_ivl_10", 0 0, L_00000176fd05c880;  1 drivers
+v00000176fcfc68d0_0 .net *"_ivl_11", 4 0, L_00000176fd05c270;  1 drivers
+v00000176fcfc6ee0_0 .net *"_ivl_3", 4 0, L_00000176fd05beb0;  1 drivers
+L_00000176fd05c838 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v00000176fd015a40_0 .net *"_ivl_6", 0 0, L_00000176fd05c838;  1 drivers
+v00000176fd015ae0_0 .net *"_ivl_7", 4 0, L_00000176fd05c770;  1 drivers
+v00000176fcfcbc70_0 .net "a", 3 0, v00000176fd013fb0_0;  1 drivers
+v00000176fcfcbd10_0 .net "b", 3 0, v00000176fd014050_0;  1 drivers
+v00000176fcfcbdb0_0 .net "cout", 0 0, L_00000176fd05c310;  alias, 1 drivers
+v00000176fd013f10_0 .net "sum", 3 0, L_00000176fd05c450;  alias, 1 drivers
+L_00000176fd05c310 .part L_00000176fd05c270, 4, 1;
+L_00000176fd05c450 .part L_00000176fd05c270, 0, 4;
+L_00000176fd05beb0 .concat [ 4 1 0 0], v00000176fd013fb0_0, L_00000176fd05c838;
+L_00000176fd05c770 .concat [ 4 1 0 0], v00000176fd014050_0, L_00000176fd05c880;
+L_00000176fd05c270 .arith/sum 5, L_00000176fd05beb0, L_00000176fd05c770;
+    .scope S_00000176fd015720;
+T_0 ;
+    %pushi/vec4 3, 0, 4;
+    %store/vec4 v00000176fd013fb0_0, 0, 4;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v00000176fd014050_0, 0, 4;
+    %delay 1, 0;
+    %load/vec4 v00000176fd0140f0_0;
+    %load/vec4 v00000176fd014190_0;
+    %concat/vec4; draw_concat_vec4
+    %pad/u 32;
+    %cmpi/e 8, 0, 32;
+    %jmp/0xz  T_0.0, 4;
+    %vpi_call 2 8 "$display", "PASS" {0 0 0};
+    %jmp T_0.1;
+T_0.0 ;
+    %vpi_call 2 8 "$display", "FAIL" {0 0 0};
+T_0.1 ;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v00000176fd013fb0_0, 0, 4;
+    %pushi/vec4 1, 0, 4;
+    %store/vec4 v00000176fd014050_0, 0, 4;
+    %delay 1, 0;
+    %load/vec4 v00000176fd0140f0_0;
+    %load/vec4 v00000176fd014190_0;
+    %concat/vec4; draw_concat_vec4
+    %pad/u 32;
+    %cmpi/e 16, 0, 32;
+    %jmp/0xz  T_0.2, 4;
+    %vpi_call 2 10 "$display", "PASS" {0 0 0};
+    %jmp T_0.3;
+T_0.2 ;
+    %vpi_call 2 10 "$display", "FAIL" {0 0 0};
+T_0.3 ;
+    %vpi_call 2 11 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb/adder_tb.v";
+    "rtl/adder.v";
